@@ -21,8 +21,7 @@ export function getFontAxes(
   // If only normal is set, we can skip returning the ital axis as normal is the default
   const ital = hasItalic ? [...(hasNormal ? ['0'] : []), '1'] : undefined
 
-  // Weights will always contain one element if it's a variable font
-  if (weights[0] === 'variable') {
+  if (weights[0] === 'variable' || selectedVariableAxes) {
     // Get all the available axes for the current font from the metadata file
     const allAxes = googleFontsMetadata[fontFamily].axes
     if (!allAxes) {
@@ -56,12 +55,12 @@ export function getFontAxes(
       })
     }
 
-    let weightAxis: string | undefined
+    let weightAxis: string[] | undefined
     let variableAxes: [string, string][] | undefined
     for (const { tag, min, max } of allAxes) {
-      if (tag === 'wght') {
+      if (tag === 'wght' && weights[0] === 'variable') {
         // In variable fonts the weight is a range
-        weightAxis = `${min}..${max}`
+        weightAxis = [`${min}..${max}`]
       } else if (selectedVariableAxes?.includes(tag)) {
         if (!variableAxes) {
           variableAxes = []
@@ -71,7 +70,7 @@ export function getFontAxes(
     }
 
     return {
-      wght: weightAxis ? [weightAxis] : undefined,
+      wght: weightAxis || (weights[0] !== 'variable' ? weights : undefined),
       ital,
       variableAxes,
     }

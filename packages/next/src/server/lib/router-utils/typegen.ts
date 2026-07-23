@@ -665,6 +665,8 @@ ${pagesRouterPageValidations}
 ${pagesApiRouteValidations}
 
 ${layoutValidations}
+
+export {}
 `
 }
 
@@ -900,6 +902,8 @@ ${pagesRouterPageValidations}
 ${pagesApiRouteValidations}
 
 ${layoutValidations}
+
+export {}
 `
 }
 

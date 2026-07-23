@@ -24,4 +24,12 @@ describe('getFontAxes errors', () => {
       Available axes: \`GRAD\`, \`XOPQ\`, \`XTRA\`, \`YOPQ\`, \`YTAS\`, \`YTDE\`, \`YTFI\`, \`YTLC\`, \`YTUC\`, \`opsz\`, \`slnt\`, \`wdth\`"
     `)
   })
+
+  test('Valid discrete weight with variable axes', async () => {
+    expect(getFontAxes('Roboto Flex', ['400', '700'], [], ['GRAD'])).toEqual({
+      wght: ['400', '700'],
+      ital: undefined,
+      variableAxes: [['GRAD', '-200..150']],
+    })
+  })
 })

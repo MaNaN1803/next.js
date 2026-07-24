@@ -6,6 +6,7 @@ import type {
   ImageLoaderProps,
   ImageLoaderPropsWithConfig,
 } from './image-config'
+import { addPathPrefix } from './router/utils/add-path-prefix'
 
 import type { CSSProperties, JSX } from 'react'
 
@@ -231,6 +232,7 @@ function generateImgAttrs({
 }: GenImgAttrsData): GenImgAttrsResult {
   if (unoptimized) {
     if (src.startsWith('/') && !src.startsWith('//')) {
+      src = addPathPrefix(src, process.env.__NEXT_ROUTER_BASEPATH || '')
       let deploymentId = getDeploymentId()
       if (src.includes('/_next/static/immutable') && !getAssetToken()) {
         // immutable static asset and supported by platform, don't add `?dpl=`

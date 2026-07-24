@@ -338,18 +338,7 @@ export const experimentalSchema = {
   urlImports: z.any().optional(),
   viewTransition: z.boolean().optional(),
   workerThreads: z.boolean().optional(),
-  webVitalsAttribution: z
-    .array(
-      z.union([
-        z.literal('CLS'),
-        z.literal('FCP'),
-        z.literal('FID'),
-        z.literal('INP'),
-        z.literal('LCP'),
-        z.literal('TTFB'),
-      ])
-    )
-    .optional(),
+
   // This is partial set of mdx-rs transform options we support, aligned
   // with next_core::next_config::MdxRsOptions. Ensure both types are kept in sync.
   mdxRs: z

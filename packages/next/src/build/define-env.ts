@@ -317,12 +317,6 @@ export function getDefineEnv({
       config.experimental.externalProxyRewritesResolve ?? false,
     'process.env.__NEXT_MANUAL_TRAILING_SLASH':
       config.skipTrailingSlashRedirect,
-    'process.env.__NEXT_HAS_WEB_VITALS_ATTRIBUTION':
-      (config.experimental.webVitalsAttribution &&
-        config.experimental.webVitalsAttribution.length > 0) ??
-      false,
-    'process.env.__NEXT_WEB_VITALS_ATTRIBUTION':
-      config.experimental.webVitalsAttribution ?? false,
     'process.env.__NEXT_LINK_NO_TOUCH_START':
       config.experimental.linkNoTouchStart ?? false,
     'process.env.__NEXT_ASSET_PREFIX': config.assetPrefix,

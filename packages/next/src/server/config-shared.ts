@@ -7,7 +7,6 @@ import type {
   ImageConfigComplete,
 } from '../shared/lib/image-config'
 import type { SubresourceIntegrityAlgorithm } from '../build/webpack/plugins/subresource-integrity-plugin'
-import type { WEB_VITALS } from '../shared/lib/utils'
 import type { NextParsedUrlQuery } from './request-meta'
 import type { SizeLimit } from '../types'
 import type { SupportedTestRunners } from '../cli/next-test'
@@ -683,7 +682,6 @@ export interface ExperimentalConfig {
     algorithm?: SubresourceIntegrityAlgorithm
   }
 
-  webVitalsAttribution?: Array<(typeof WEB_VITALS)[number]>
 
   /**
    * Automatically apply the "modularizeImports" optimization to imports of the specified packages.
